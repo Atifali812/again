@@ -1,0 +1,553 @@
+/* Wrapper to center */
+.classified-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+/* Card style */
+.classified-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 14px 18px;
+  width: 50%;
+  min-width: 280px;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect for desktop */
+.classified-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Title text */
+.classified-card .title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #033333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Badge style */
+.classified-card .badge {
+  font-size: 13px;
+  font-weight: 600;
+  color: #047857;
+  background: #d1fae5;
+  padding: 4px 12px;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+
+/* Responsive breakpoints */
+@media (max-width: 992px) {
+
+  /* Tablet */
+  .classified-card {
+    width: 70%;
+  }
+}
+
+@media (max-width: 576px) {
+
+  /* Mobile */
+  .classified-card {
+    width: 95%;
+    padding: 12px 14px;
+  }
+
+  .classified-card .title {
+    font-size: 14px;
+  }
+
+  .classified-card .badge {
+    font-size: 12px;
+    padding: 3px 10px;
+  }
+}
+
+/* --- Listing Card & Sidebar CSS --- */
+/* You had this mixed in your HTML, it's now a separate CSS file */
+/* _________________  */
+
+/* Wrapper to center card */
+
+/* Card Style */
+.categories-card {
+  margin-left: 470px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+  width: 100%;
+  max-width: 360px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: 0.3s;
+}
+
+.categories-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Title */
+.cat-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #212121;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 6px;
+  text-transform: uppercase;
+}
+
+/* Category List */
+.cat-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cat-list li {
+  font-size: 14px;
+  padding: 10px 0;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: 0.2s;
+  border-bottom: 1px solid #f2f2f2;
+}
+
+.cat-list li:last-child {
+  border-bottom: none;
+}
+
+.cat-list li i {
+  margin-right: 10px;
+  color: #F50963;
+  min-width: 18px;
+}
+
+.cat-list li span {
+  font-size: 12px;
+  color: #666;
+}
+
+.cat-list li:hover {
+  color: #F50963;
+  background: #fdf0f6;
+  border-radius: 6px;
+  padding-left: 8px;
+}
+
+/* Button */
+.view-more-btn {
+  margin-top: 16px;
+  width: 100%;
+  border: none;
+  background: #F50963;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.view-more-btn:hover {
+  background: #d40855;
+}
+
+.d-none {
+  display: none;
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+  .categories-card {
+    max-width: 100%;
+  }
+}
+
+/* --- CSS Variables (Design Tokens) --- */
+:root {
+  --primary-brand-color: #002f34;
+  /* Dark Teal - Main Brand Color */
+  --secondary-brand-color: #3a77ff;
+  /* Vibrant Blue - Accent/Call to Action */
+  --background-light: #f7f8f9;
+  /* Off-white for body background */
+  --card-background: #ffffff;
+  /* Pure white for cards */
+  --border-color-light: #e0e0e0;
+  /* Light border for elements */
+  --text-color-dark: #333333;
+  /* Primary text color */
+  --text-color-medium: #666666;
+  /* Secondary text color (meta info) */
+  --text-color-light: #999999;
+  /* Tertiary text color */
+  --success-green-bg: #e6f3eb;
+  /* For success badges */
+  --success-green-text: #12805c;
+  /* For success text */
+  --featured-yellow-bg: #ffce32;
+  /* Featured tag background */
+  --featured-yellow-text: #002f34;
+  /* Featured tag text (matches primary) */
+  --urgent-orange-bg: #ea5b34;
+  /* Urgent tag background */
+  --urgent-orange-text: #ffffff;
+  /* Urgent tag text */
+  --font-family-base: 'Inter', sans-serif;
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --box-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.1);
+  --box-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --transition-speed: 0.2s ease-in-out;
+}
+
+a {
+  color: var(--secondary-brand-color);
+  text-decoration: none;
+  transition: color var(--transition-speed);
+}
+
+a:hover {
+  color: #0056b3;
+  /* Slightly darker blue on hover */
+}
+
+/* --- Utility Classes (for small adjustments) --- */
+.text-subtle {
+  color: var(--text-color-light);
+}
+
+/* --- Main Layout Container --- */
+.container-fluid.main-content {
+  padding: 25px;
+  /* Generous padding */
+  max-width: 1400px;
+  /* Max width for larger screens */
+  margin: auto;
+  /* Center the content */
+}
+
+/* --- Sidebar Box --- */
+.sidebar-box {
+  background: var(--card-background);
+  border: 1px solid var(--border-color-light);
+  border-radius: var(--border-radius-md);
+  padding: 25px;
+  /* More padding */
+  margin-bottom: 25px;
+  /* Consistent margin */
+  box-shadow: var(--box-shadow-sm);
+  /* Subtle shadow */
+}
+
+.sidebar-box h6 {
+  font-weight: 600;
+  /* Slightly less bold than 700, more refined */
+  font-size: 17px;
+  /* Slightly larger heading */
+  margin-bottom: 18px;
+  /* More space below heading */
+  color: var(--primary-brand-color);
+  border-bottom: 1px solid var(--border-color-light);
+  padding-bottom: 12px;
+  text-transform: uppercase;
+  /* OLX often uses uppercase for section titles */
+  letter-spacing: 0.5px;
+}
+
+.sidebar-box ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-box ul li {
+  font-size: 14.5px;
+  /* Slightly larger text */
+  margin-bottom: 12px;
+  /* More space between items */
+}
+
+.sidebar-box ul li:last-child {
+  margin-bottom: 0;
+  /* No margin on last item */
+}
+
+.sidebar-box ul li a {
+  color: var(--text-color-medium);
+  display: flex;
+  /* For icon alignment */
+  align-items: center;
+  padding: 5px 0;
+  /* Vertical padding */
+  transition: all var(--transition-speed);
+}
+
+.sidebar-box ul li a i {
+  margin-right: 10px;
+  font-size: 15px;
+  color: var(--text-color-light);
+  /* Lighter icon color */
+  transition: color var(--transition-speed);
+}
+
+.sidebar-box ul li a:hover {
+  color: var(--primary-brand-color);
+  /* Darker text on hover */
+  transform: translateX(5px);
+  /* More pronounced movement */
+}
+
+.sidebar-box ul li a:hover i {
+  color: var(--primary-brand-color);
+  /* Icon matches text on hover */
+}
+
+.view-more {
+  font-size: 14px;
+  font-weight: 500;
+  /* Medium weight */
+  color: var(--secondary-brand-color);
+  cursor: pointer;
+  padding-top: 15px;
+  border-top: 1px solid var(--border-color-light);
+  margin-top: 15px;
+  display: block;
+  text-align: center;
+  transition: color var(--transition-speed);
+}
+
+.view-more:hover {
+  color: #0056b3;
+  text-decoration: underline;
+  /* Add underline on hover */
+}
+
+/* Form Controls (Select, Input, Button) in Sidebar */
+.sidebar-box .form-select,
+.sidebar-box .form-control {
+  border-radius: var(--border-radius-sm);
+  border-color: var(--border-color-light);
+  font-size: 14.5px;
+  color: var(--text-color-dark);
+  box-shadow: none;
+  /* Remove default focus glow */
+  padding: 8px 12px;
+  /* Consistent padding */
+}
+
+.sidebar-box .form-select:focus,
+.sidebar-box .form-control:focus {
+  border-color: var(--secondary-brand-color);
+  box-shadow: 0 0 0 0.25rem rgba(58, 119, 255, 0.25);
+  /* Custom focus shadow */
+}
+
+.sidebar-box .btn-secondary {
+  background-color: var(--secondary-brand-color);
+  border-color: var(--secondary-brand-color);
+  color: #fff;
+  font-weight: 500;
+  padding: 8px 15px;
+  border-radius: var(--border-radius-sm);
+  transition: background-color var(--transition-speed), border-color var(--transition-speed);
+}
+
+.sidebar-box .btn-secondary:hover {
+  background-color: #0056b3;
+  border-color: #0056b3;
+}
+
+/* --- Results Header --- */
+.results-header {
+  background: var(--card-background);
+  padding: 18px 25px;
+  /* More padding */
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--border-color-light);
+  margin-bottom: 25px;
+  box-shadow: var(--box-shadow-sm);
+}
+
+.results-header h5 {
+  font-weight: 600;
+  font-size: 20px;
+  margin: 0;
+  color: var(--primary-brand-color);
+}
+
+.badge-count {
+  background: var(--success-green-bg);
+  color: var(--success-green-text);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 5px;
+  vertical-align: middle;
+}
+
+/* --- Listing Card --- */
+.listing-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card-background);
+  border: 1px solid var(--border-color-light);
+  border-radius: var(--border-radius-md);
+  margin-bottom: 25px;
+  padding: 15px;
+  box-shadow: var(--box-shadow-sm);
+  transition: all var(--transition-speed);
+  position: relative;
+  /* For absolute positioning of tags and buttons */
+}
+
+.listing-card:hover {
+  box-shadow: var(--box-shadow-md);
+  transform: translateY(-2px);
+}
+
+.listing-card img {
+  width: 100%;
+  /* Responsive image */
+  height: 200px;
+  /* Fixed height for uniformity */
+  object-fit: cover;
+  /* Ensure image fills the space without distortion */
+  border-radius: var(--border-radius-sm);
+  margin-bottom: 15px;
+}
+
+.listing-details {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.listing-details h6 {
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.listing-details h6 a {
+  color: var(--primary-brand-color);
+  transition: color var(--transition-speed);
+}
+
+.listing-details h6 a:hover {
+  color: var(--secondary-brand-color);
+}
+
+.listing-meta {
+  font-size: 13px;
+  color: var(--text-color-medium);
+  margin-bottom: 6px;
+}
+
+.listing-meta i {
+  font-size: 14px;
+  margin-right: 5px;
+  color: var(--text-color-light);
+  /* Lighter icon color */
+}
+
+.listing-meta .separator {
+  color: var(--text-color-light);
+  margin: 0 8px;
+}
+
+/* Listing Tags (Featured, Urgent) */
+.listing-tag {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  padding: 4px 10px;
+  border-radius: var(--border-radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  z-index: 10;
+}
+
+.listing-tag.featured {
+  background-color: var(--featured-yellow-bg);
+  color: var(--featured-yellow-text);
+}
+
+.listing-tag.urgent {
+  background-color: var(--urgent-orange-bg);
+  color: var(--urgent-orange-text);
+}
+
+/* Listing Actions (Buttons) */
+.listing-actions .btn {
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: var(--border-radius-sm);
+  padding: 8px 15px;
+  transition: all var(--transition-speed);
+}
+
+.listing-actions .btn-primary {
+  background-color: var(--secondary-brand-color);
+  border-color: var(--secondary-brand-color);
+}
+
+.listing-actions .btn-primary:hover {
+  background-color: #0056b3;
+  border-color: #0056b3;
+}
+
+.listing-actions .btn-outline-primary {
+  color: var(--secondary-brand-color);
+  border-color: var(--secondary-brand-color);
+}
+
+.listing-actions .btn-outline-primary:hover {
+  background-color: var(--secondary-brand-color);
+  color: #fff;
+}
+
+/* Media Queries for Listing Cards */
+@media (min-width: 768px) {
+  .listing-card {
+    flex-direction: row;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .listing-card img {
+    width: 200px;
+    height: 150px;
+    flex-shrink: 0;
+    margin-bottom: 0;
+  }
+}
+
+/* CSS is separated here for easy use */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}

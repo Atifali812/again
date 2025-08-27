@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+
+<style>
+
+        /* Global */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #f8f9fb;
+  overflow-x: hidden;
+}
+
+ul, li {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #333;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff0055;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background: rgba(20, 20, 20, 0.8);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+}
+.logo span {
+  color: #ff0055;
+}
+
+/* Nav Links - Desktop */
+.nav-links {
+  display: flex;
+  align-items: center;
+}
+
+.main-menu {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.nav-links a {
+  position: relative;
+  color: #fff;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  padding: 5px 0;
+}
+
+.nav-links a:hover {
+  color: #ff0055;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: #ff0055;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.dropdown-icon {
+  font-size: 12px;
+  margin-left: 8px;
+  transition: transform 0.3s ease;
+}
+
+/* Dropdown Menu (now for Discover) */
+.has-dropdown {
+  position: relative;
+}
+
+.has-dropdown.active .dropdown-icon {
+  transform: rotate(180deg);
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: -20px;
+  background: rgba(20, 20, 20, 0.95);
+  backdrop-filter: blur(15px);
+  padding: 15px;
+  min-width: 220px;
+  border-radius: 8px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+.has-dropdown:hover .dropdown,
+.has-dropdown.active .dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown li {
+  margin-bottom: 10px;
+}
+
+.dropdown li:last-child {
+  margin-bottom: 0;
+}
+
+.dropdown a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+}
+
+.dropdown a:hover {
+  background-color: #333;
+}
+
+/* Mega Menu (now for Categories) */
+.has-mega-menu {
+  position: relative;
+}
+
+.mega-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  width: 900px;
+  background: rgba(20, 20, 20, 0.95);
+  backdrop-filter: blur(15px);
+  padding: 30px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  border-radius: 8px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+.has-mega-menu:hover .mega-menu,
+.has-mega-menu.active .mega-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.mega-menu-column h4 {
+  color: #ff0055;
+  margin-bottom: 15px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.mega-menu-column ul li {
+  margin-bottom: 8px;
+}
+
+.mega-menu-column a {
+  display: block;
+  font-weight: 400;
+  padding: 5px 0;
+  color: #ccc;
+  transition: color 0.3s ease;
+}
+
+.mega-menu-column a:hover {
+  color: #fff;
+}
+
+/* Actions */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.signin-btn {
+  background-color: #fff;
+  color: #333;
+  padding: 8px 15px;
+  border-radius: 30px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.signin-btn:hover {
+  background-color: #f1f1f1;
+  transform: translateY(-1px);
+}
+
+.signin-btn i {
+  color: #ff0055;
+  font-size: 16px;
+}
+
+.cta {
+  background: linear-gradient(135deg, #ff0055, #ff6600);
+  padding: 12px 25px;
+  border-radius: 50px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+}
+.cta:hover {
+  background: linear-gradient(135deg, #ff6600, #ff0055);
+  transform: translateY(-2px);
+  box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Mobile Toggle */
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #fff;
+}
+
+/* Sidebar - Mobile */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -100%;
+  width: 100%; /* Full screen width */
+  height: 100%;
+  background: rgba(20, 20, 20, 0.98);
+  backdrop-filter: blur(20px);
+  padding: 30px;
+  transition: 0.4s ease;
+  z-index: 2000;
+  box-shadow: 5px 0 20px rgba(0, 0, 0, 0.5);
+  overflow-y: auto; /* Vertical scrollbar for sidebar */
+}
+
+.sidebar.active {
+  left: 0;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#close-btn {
+  cursor: pointer;
+  font-size: 24px;
+  transition: transform 0.3s;
+}
+#close-btn:hover {
+  transform: rotate(90deg);
+}
+
+.sidebar-links {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.main-menu-mobile li a {
+  display: block;
+  font-size: 18px;
+  padding: 10px;
+  color: #fff;
+  transition: 0.3s;
+}
+
+.main-menu-mobile li a:hover {
+  color: #ff0055;
+}
+
+/* Mobile Dropdown styles */
+.has-dropdown-mobile > a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.has-dropdown-mobile .dropdown-mobile {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease-out;
+  margin-left: 15px;
+}
+
+.has-dropdown-mobile.active .dropdown-mobile {
+  max-height: 500px; /* Increased height to accommodate more data */
+  transition: max-height 0.4s ease-in;
+}
+
+.dropdown-mobile a {
+  font-size: 16px;
+  padding: 8px;
+  color: #ccc;
+}
+
+.dropdown-mobile a:hover {
+  color: #fff;
+  background-color: #333;
+}
+
+/* Mobile Sub-Dropdown styles */
+.sub-dropdown-mobile {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease-out;
+  margin-left: 15px;
+}
+
+.has-dropdown-mobile li.active .sub-dropdown-mobile {
+  max-height: 300px; /* Increased height for sub-items */
+  transition: max-height 0.4s ease-in;
+}
+
+.sub-dropdown-icon-mobile {
+  font-size: 12px;
+  transition: transform 0.3s ease;
+}
+
+.sub-dropdown-icon-mobile.rotate {
+  transform: rotate(90deg);
+}
+
+/* Mobile Sign In and CTA */
+.signin-mobile, .cta-mobile {
+  margin-top: 20px;
+}
+
+.signin-mobile {
+  background-color: #fff;
+  color: #333;
+  padding: 12px 20px;
+  border-radius: 30px;
+  font-weight: 500;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  margin-top: 30px;
+}
+
+.signin-mobile:hover {
+  background-color: #f1f1f1;
+}
+
+.cta-mobile {
+  display: block;
+  padding: 12px;
+  text-align: center;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #ff0055, #ff6600);
+}
+
+/* Responsive */
+@media(max-width: 1024px) {
+  .nav-links {
+    display: none;
+  }
+  .menu-toggle {
+    display: block;
+  }
+  .navbar {
+    padding: 15px 25px;
+  }
+  .sidebar {
+    width: 100%; /* Sidebar takes full width on mobile */
+  }
+}
+
+@media(max-width: 480px) {
+  .nav-actions {
+    gap: 15px;
+  }
+  .cta {
+    padding: 10px 20px;
+  }
+  .logo {
+    font-size: 24px;
+  }
+}
+
+@media(max-width: 768px) {
+  .nav-actions a.signin,
+  .nav-actions a.cta {
+    display: none; /* hide on mobile */
+  }
+  .signin-btn {
+    display: none;
+  }
+}
+
+</style>
+
+</head>
+<body>
+
+
+    <header class="navbar">
+    <div class="logo">Aiwah.<span>pk</span></div>
+
+    <nav class="nav-links">
+      <ul class="main-menu">
+        <li><a href="#">Home</a></li>
+        <li class="has-mega-menu">
+          <a href="#">Categories <i class="fa-solid fa-chevron-down dropdown-icon"></i></a>
+          <div class="mega-menu">
+            <div class="mega-menu-column">
+              <h4>Properties</h4>
+              <ul>
+                <li><a href="#">Houses for Sale</a></li>
+                <li><a href="#">Plots for Sale</a></li>
+                <li><a href="#">Apartments for Rent</a></li>
+                <li><a href="#">Commercial Properties</a></li>
+                <li><a href="#">Land & Plots</a></li>
+                <li><a href="#">Shops</a></li>
+              </ul>
+            </div>
+            <div class="mega-menu-column">
+              <h4>Vehicles</h4>
+              <ul>
+                <li><a href="#">Cars</a></li>
+                <li><a href="#">Bikes</a></li>
+                <li><a href="#">Bicycles</a></li>
+                <li><a href="#">Tractors</a></li>
+                <li><a href="#">Trucks</a></li>
+                <li><a href="#">Heavy Machinery</a></li>
+              </ul>
+            </div>
+            <div class="mega-menu-column">
+              <h4>Electronics</h4>
+              <ul>
+                <li><a href="#">Mobiles</a></li>
+                <li><a href="#">Computers & Laptops</a></li>
+                <li><a href="#">Cameras</a></li>
+                <li><a href="#">TV & Video</a></li>
+                <li><a href="#">Gaming Consoles</a></li>
+                <li><a href="#">Audio Devices</a></li>
+                <li><a href="#">Kitchen Appliances</a></li>
+                <li><a href="#">AC & Heaters</a></li>
+              </ul>
+            </div>
+            <div class="mega-menu-column">
+              <h4>Jobs</h4>
+              <ul>
+                <li><a href="#">IT & Software</a></li>
+                <li><a href="#">Marketing</a></li>
+                <li><a href="#">Education</a></li>
+                <li><a href="#">Healthcare</a></li>
+                <li><a href="#">Construction</a></li>
+                <li><a href="#">Sales</a></li>
+                <li><a href="#">Customer Service</a></li>
+                <li><a href="#">Part-Time Jobs</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="has-dropdown">
+          <a href="#">Discover <i class="fa-solid fa-chevron-down dropdown-icon"></i></a>
+          <ul class="dropdown">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Our Team</a></li>
+          </ul>
+        </li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="#" class="signin-btn">
+        <i class="fas fa-user"></i> <span>Sign In</span>
+      </a>
+      <a href="#" class="cta">Post Your Ad →</a>
+      <div class="menu-toggle" id="menu-toggle">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h2>Aiwah.pk</h2>
+      <span id="close-btn"><i class="fa-solid fa-times"></i></span>
+    </div>
+    <nav class="sidebar-links">
+      <ul class="main-menu-mobile">
+        <li><a href="#">Home</a></li>
+        <li class="has-dropdown-mobile">
+          <a href="#">Categories <i class="fa-solid fa-chevron-down dropdown-icon"></i></a>
+          <ul class="dropdown-mobile mega-menu-mobile-list">
+            <li>
+              <a href="#">Properties <i class="fa-solid fa-chevron-right sub-dropdown-icon-mobile"></i></a>
+              <ul class="sub-dropdown-mobile">
+                <li><a href="#">Houses for Sale</a></li>
+                <li><a href="#">Plots for Sale</a></li>
+                <li><a href="#">Apartments for Rent</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#">Vehicles <i class="fa-solid fa-chevron-right sub-dropdown-icon-mobile"></i></a>
+              <ul class="sub-dropdown-mobile">
+                <li><a href="#">Cars</a></li>
+                <li><a href="#">Bikes</a></li>
+                <li><a href="#">Trucks</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#">Electronics <i class="fa-solid fa-chevron-right sub-dropdown-icon-mobile"></i></a>
+              <ul class="sub-dropdown-mobile">
+                <li><a href="#">Mobiles</a></li>
+                <li><a href="#">Computers</a></li>
+                <li><a href="#">Cameras</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#">Jobs <i class="fa-solid fa-chevron-right sub-dropdown-icon-mobile"></i></a>
+              <ul class="sub-dropdown-mobile">
+                <li><a href="#">IT & Software</a></li>
+                <li><a href="#">Marketing</a></li>
+                <li><a href="#">Education</a></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li class="has-dropdown-mobile">
+          <a href="#">Discover <i class="fa-solid fa-chevron-down dropdown-icon"></i></a>
+          <ul class="dropdown-mobile">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">FAQs</a></li>
+          </ul>
+        </li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+      <a href="#" class="signin-mobile">
+        <i class="fas fa-user"></i> <span>Sign In</span>
+      </a>
+      <a href="#" class="cta-mobile">Post Your Ad →</a>
+    </nav>
+  </div>
+
+    <script>
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const menuToggle = document.getElementById("menu-toggle");
+      const sidebar = document.getElementById("sidebar");
+      const closeBtn = document.getElementById("close-btn");
+      
+      menuToggle.addEventListener("click", () => {
+        sidebar.classList.add("active");
+        document.body.style.overflow = "hidden";
+      });
+      
+      closeBtn.addEventListener("click", () => {
+        sidebar.classList.remove("active");
+        document.body.style.overflow = "auto";
+      });
+      
+      // Handle dropdowns on desktop
+      const dropdowns = document.querySelectorAll(".has-dropdown, .has-mega-menu");
+      dropdowns.forEach(item => {
+        item.addEventListener("mouseenter", () => {
+          item.classList.add("active");
+        });
+        item.addEventListener("mouseleave", () => {
+          item.classList.remove("active");
+        });
+      });
+      
+      // Handle mobile dropdowns
+      const mobileDropdownToggles = document.querySelectorAll(".has-dropdown-mobile > a");
+      mobileDropdownToggles.forEach(toggle => {
+        toggle.addEventListener("click", (e) => {
+          e.preventDefault();
+          const parentLi = toggle.parentElement;
+          parentLi.classList.toggle("active");
+        });
+      });
+      
+      // Handle mobile sub-dropdowns
+      const mobileSubDropdownToggles = document.querySelectorAll(".mega-menu-mobile-list > li > a");
+      mobileSubDropdownToggles.forEach(toggle => {
+        toggle.addEventListener("click", (e) => {
+          // Check if there is a sub-dropdown to toggle
+          if (toggle.nextElementSibling && toggle.nextElementSibling.classList.contains('sub-dropdown-mobile')) {
+            e.preventDefault();
+            const parentLi = toggle.parentElement;
+            parentLi.classList.toggle("active");
+            // Rotate the icon
+            const icon = toggle.querySelector('.sub-dropdown-icon-mobile');
+            if (icon) {
+              icon.classList.toggle('rotate');
+            }
+          }
+        });
+      });
+    });
+    
+    </script>
+
+</body>
+</html>

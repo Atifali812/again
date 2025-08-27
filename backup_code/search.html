@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Section</title>
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  
+<style>
+        /* Search Section */
+.search-section {
+  width: 100%;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.search-container {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  max-width: 760px;
+}
+
+/* Input Fields */
+.search-field {
+  flex: 1;
+  min-width: 180px;
+  background: rgba(255,255,255,0.85);
+  padding: 10px 14px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #ddd;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.search-field:hover {
+  border-color: #ff0055;
+  box-shadow: 0 4px 10px rgba(255,0,85,0.1);
+}
+
+.search-field i {
+  color: #ff0055;
+  font-size: 15px;
+}
+
+.search-field input {
+  border: none;
+  outline: none;
+  font-size: 14px;
+  width: 100%;
+  background: transparent;
+  font-weight: 500;
+}
+
+/* Suggestion Dropdown */
+.suggestion-list {
+  position: absolute;
+  top: 105%;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  max-height: 160px;
+  overflow-y: auto;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  display: none;
+  z-index: 100;
+}
+
+.suggestion-list li {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.suggestion-list li:hover {
+  background: #f8f8f8;
+}
+
+/* Highlight Match */
+.suggestion-highlight {
+  font-weight: 700;
+  color: #ff0055;
+}
+
+/* Search Button */
+.search-btn {
+  background: #ff0055;
+  color: #fff;
+  padding: 11px 22px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 12px rgba(255,0,85,0.3);
+}
+
+.search-btn:hover {
+  background: #e6004d;
+  box-shadow: 0 6px 18px rgba(255,0,85,0.45);
+}
+
+/* Responsive Mobile */
+@media (max-width: 768px) {
+  .search-container {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .search-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 50px; /* pill style button */
+  }
+
+  .search-field {
+    border-radius: 50px;
+    padding: 10px 16px;
+  }
+
+  .search-field input {
+    font-size: 15px;
+  }
+}
+    </style>
+
+
+</head>
+<body>
+    
+
+    
+    <div class="search-container">
+
+        <!-- Ads Search Input -->
+        <div class="search-field">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search Ads...">
+        </div>
+
+        <!-- Location Search Input with Suggestions -->
+        <div class="search-field location-field">
+        <i class="fa-solid fa-location-dot"></i>
+        <input type="text" id="locationInput" placeholder="Enter Location...">
+        <ul class="suggestion-list" id="suggestionList">
+            <li>Karachi</li>
+            <li>Lahore</li>
+            <li>Islamabad</li>
+            <li>Rawalpindi</li>
+            <li>Faisalabad</li>
+            <li>Multan</li>
+            <li>Peshawar</li>
+            <li>Hyderabad</li>
+        </ul>
+        </div>
+
+        <!-- Search Button -->
+        <button class="search-btn"><i class="fa-solid fa-search"></i> Search</button>
+    </div>
+    </section>
+
+
+    <!-- Js -->
+<script>
+  const locationInput = document.getElementById("locationInput");
+  const suggestionList = document.getElementById("suggestionList");
+  const suggestions = suggestionList.querySelectorAll("li");
+
+  locationInput.addEventListener("input", () => {
+    let val = locationInput.value.toLowerCase();
+    suggestionList.style.display = val ? "block" : "none";
+
+    suggestions.forEach(item => {
+      let text = item.textContent.toLowerCase();
+      if (text.includes(val)) {
+        let start = text.indexOf(val);
+        let end = start + val.length;
+        item.innerHTML = 
+          item.textContent.substring(0, start) +
+          `<span class="suggestion-highlight">${item.textContent.substring(start, end)}</span>` +
+          item.textContent.substring(end);
+        item.style.display = "block";
+      } else {
+        item.style.display = "none";
+      }
+    });
+  });
+
+  suggestions.forEach(item => {
+    item.addEventListener("click", () => {
+      locationInput.value = item.textContent;
+      suggestionList.style.display = "none";
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".location-field")) {
+      suggestionList.style.display = "none";
+    }
+  });
+</script>
+
+
+
+</body>
+</html>

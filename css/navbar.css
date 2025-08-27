@@ -1,0 +1,441 @@
+/* Global */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #f8f9fb;
+  overflow-x: hidden;
+}
+
+ul, li {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #333;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff0055;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background: rgba(20, 20, 20, 0.8);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+}
+.logo span {
+  color: #ff0055;
+}
+
+/* Nav Links - Desktop */
+.nav-links {
+  display: flex;
+  align-items: center;
+}
+
+.main-menu {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.nav-links a {
+  position: relative;
+  color: #fff;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  padding: 5px 0;
+}
+
+.nav-links a:hover {
+  color: #ff0055;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: #ff0055;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.dropdown-icon {
+  font-size: 12px;
+  margin-left: 8px;
+  transition: transform 0.3s ease;
+}
+
+/* Dropdown Menu (now for Discover) */
+.has-dropdown {
+  position: relative;
+}
+
+.has-dropdown.active .dropdown-icon {
+  transform: rotate(180deg);
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: -20px;
+  background: rgba(20, 20, 20, 0.95);
+  backdrop-filter: blur(15px);
+  padding: 15px;
+  min-width: 220px;
+  border-radius: 8px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+.has-dropdown:hover .dropdown,
+.has-dropdown.active .dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown li {
+  margin-bottom: 10px;
+}
+
+.dropdown li:last-child {
+  margin-bottom: 0;
+}
+
+.dropdown a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+}
+
+.dropdown a:hover {
+  background-color: #333;
+}
+
+/* Mega Menu (now for Categories) */
+.has-mega-menu {
+  position: relative;
+}
+
+.mega-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  width: 900px;
+  background: rgba(20, 20, 20, 0.95);
+  backdrop-filter: blur(15px);
+  padding: 30px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  border-radius: 8px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+.has-mega-menu:hover .mega-menu,
+.has-mega-menu.active .mega-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.mega-menu-column h4 {
+  color: #ff0055;
+  margin-bottom: 15px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.mega-menu-column ul li {
+  margin-bottom: 8px;
+}
+
+.mega-menu-column a {
+  display: block;
+  font-weight: 400;
+  padding: 5px 0;
+  color: #ccc;
+  transition: color 0.3s ease;
+}
+
+.mega-menu-column a:hover {
+  color: #fff;
+}
+
+/* Actions */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.signin-btn {
+  background-color: #fff;
+  color: #333;
+  padding: 8px 15px;
+  border-radius: 30px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.signin-btn:hover {
+  background-color: #f1f1f1;
+  transform: translateY(-1px);
+}
+
+.signin-btn i {
+  color: #ff0055;
+  font-size: 16px;
+}
+
+.cta {
+  background: linear-gradient(135deg, #ff0055, #ff6600);
+  padding: 12px 25px;
+  border-radius: 50px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+}
+.cta:hover {
+  background: linear-gradient(135deg, #ff6600, #ff0055);
+  transform: translateY(-2px);
+  box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Mobile Toggle */
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #fff;
+}
+
+/* Sidebar - Mobile */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -100%;
+  width: 100%; /* Full screen width */
+  height: 100%;
+  background: rgba(20, 20, 20, 0.98);
+  backdrop-filter: blur(20px);
+  padding: 30px;
+  transition: 0.4s ease;
+  z-index: 2000;
+  box-shadow: 5px 0 20px rgba(0, 0, 0, 0.5);
+  overflow-y: auto; /* Vertical scrollbar for sidebar */
+}
+
+.sidebar.active {
+  left: 0;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#close-btn {
+  cursor: pointer;
+  font-size: 24px;
+  transition: transform 0.3s;
+}
+#close-btn:hover {
+  transform: rotate(90deg);
+}
+
+.sidebar-links {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.main-menu-mobile li a {
+  display: block;
+  font-size: 18px;
+  padding: 10px;
+  color: #fff;
+  transition: 0.3s;
+}
+
+.main-menu-mobile li a:hover {
+  color: #ff0055;
+}
+
+/* Mobile Dropdown styles */
+.has-dropdown-mobile > a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.has-dropdown-mobile .dropdown-mobile {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease-out;
+  margin-left: 15px;
+}
+
+.has-dropdown-mobile.active .dropdown-mobile {
+  max-height: 500px; /* Increased height to accommodate more data */
+  transition: max-height 0.4s ease-in;
+}
+
+.dropdown-mobile a {
+  font-size: 16px;
+  padding: 8px;
+  color: #ccc;
+}
+
+.dropdown-mobile a:hover {
+  color: #fff;
+  background-color: #333;
+}
+
+/* Mobile Sub-Dropdown styles */
+.sub-dropdown-mobile {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease-out;
+  margin-left: 15px;
+}
+
+.has-dropdown-mobile li.active .sub-dropdown-mobile {
+  max-height: 300px; /* Increased height for sub-items */
+  transition: max-height 0.4s ease-in;
+}
+
+.sub-dropdown-icon-mobile {
+  font-size: 12px;
+  transition: transform 0.3s ease;
+}
+
+.sub-dropdown-icon-mobile.rotate {
+  transform: rotate(90deg);
+}
+
+/* Mobile Sign In and CTA */
+.signin-mobile, .cta-mobile {
+  margin-top: 20px;
+}
+
+.signin-mobile {
+  background-color: #fff;
+  color: #333;
+  padding: 12px 20px;
+  border-radius: 30px;
+  font-weight: 500;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  margin-top: 30px;
+}
+
+.signin-mobile:hover {
+  background-color: #f1f1f1;
+}
+
+.cta-mobile {
+  display: block;
+  padding: 12px;
+  text-align: center;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #ff0055, #ff6600);
+}
+
+/* Responsive */
+@media(max-width: 1024px) {
+  .nav-links {
+    display: none;
+  }
+  .menu-toggle {
+    display: block;
+  }
+  .navbar {
+    padding: 15px 25px;
+  }
+  .sidebar {
+    width: 100%; /* Sidebar takes full width on mobile */
+  }
+}
+
+@media(max-width: 480px) {
+  .nav-actions {
+    gap: 15px;
+  }
+  .cta {
+    padding: 10px 20px;
+  }
+  .logo {
+    font-size: 24px;
+  }
+}
+
+@media(max-width: 768px) {
+  .nav-actions a.signin,
+  .nav-actions a.cta {
+    display: none; /* hide on mobile */
+  }
+  .signin-btn {
+    display: none;
+  }
+}
